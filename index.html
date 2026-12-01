@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory Insight Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#14243b;color:white;padding:28px 7%}
+header h1{margin:0;font-size:30px}
+header p{color:#cbd5e1;margin-bottom:0}
+main{max-width:1100px;margin:28px auto;padding:0 18px}
+h2{margin-top:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0000000b}
+.card small{color:#64748b}
+.number{font-size:30px;font-weight:bold;margin-top:10px;color:#176b87}
+.panel{background:white;padding:22px;border-radius:12px;margin-top:18px;box-shadow:0 3px 12px #0000000b}
+.bar{background:#e2e8f0;border-radius:8px;height:13px;margin:8px 0 18px}
+.fill{height:13px;border-radius:8px;background:#168aad}
+.note{background:#e0f2fe;padding:15px;border-radius:9px;line-height:1.7}
+footer{text-align:center;padding:28px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+  <h1>Factory Insight</h1>
+  <p>แดชบอร์ดวิเคราะห์ข้อมูลเครื่องจักรและการบำรุงรักษา</p>
+</header>
+<main>
+  <h2>ภาพรวมข้อมูลโรงงาน</h2>
+  <section class="cards">
+    <div class="card"><small>จำนวนเครื่องจักร</small><div class="number">20</div></div>
+    <div class="card"><small>ช่วงเวลาข้อมูล</small><div class="number">4 เดือน</div><small>มกราคม – เมษายน 2026</small></div>
+    <div class="card"><small>ข้อมูลเซนเซอร์ที่ใช้</small><div class="number">28,600</div><small>ประมาณการจากการวิเคราะห์เดิม</small></div>
+    <div class="card"><small>รายการซ่อมบำรุงที่ใช้</small><div class="number">108</div><small>ประมาณการจากการวิเคราะห์เดิม</small></div>
+  </section>
+
+  <h2>ผลการวิเคราะห์เครื่องจักร</h2>
+  <section class="panel">
+    <h3>เครื่องจักรที่ควรติดตาม</h3>
+    <p><b>M08 – Hydraulic Pump 1</b></p>
+    <p>จากผลวิเคราะห์เดิมพบจำนวนสถานะ FAULT สูงสุด 27 ครั้ง จาก 1,428 readings</p>
+    <p><b>M05</b></p>
+    <p>พบว่ามีอุณหภูมิเฉลี่ยสูงที่สุดในการวิเคราะห์เดิม</p>
+  </section>
+
+  <h2>การบำรุงรักษา</h2>
+  <section class="panel">
+    <h3>ค่าใช้จ่ายแยกตามสายการผลิต</h3>
+    <p>Line B – ประมาณ 1,054,350 บาท</p>
+    <div class="bar"><div class="fill" style="width:85%"></div></div>
+    <p>Line อื่น ๆ – ควรตรวจสอบจากข้อมูลต้นฉบับเพิ่มเติม</p>
+  </section>
+
+  <section class="panel">
+    <h3>เปรียบเทียบเวลาหยุดเครื่องเฉลี่ย</h3>
+    <p>Corrective Maintenance: 266.5 นาทีต่อรายการ</p>
+    <div class="bar"><div class="fill" style="width:89%"></div></div>
+    <p>Preventive Maintenance: 118.3 นาทีต่อรายการ</p>
+    <div class="bar"><div class="fill" style="width:39%"></div></div>
+  </section>
+
+  <h2>ข้อค้นพบเพิ่มเติม</h2>
+  <section class="panel">
+    <h3>ตรวจสอบค่าใช้จ่ายของเครื่อง M10</h3>
+    <p>เครื่อง Air Compressor 2 มีค่าใช้จ่ายรวมประมาณ 739,480 บาท จาก 10 รายการ</p>
+    <p>มีรายการ MT0012 วันที่ 15 มกราคม 2026 จำนวน 572,000 บาท ควรตรวจสอบเอกสารต้นทางก่อนสรุปว่าเป็นข้อมูลผิดปกติ</p>
+  </section>
+
+  <h2>ข้อเสนอแนะ</h2>
+  <section class="panel">
+    <div class="note">
+      1. ติดตามสถานะ FAULT ของเครื่อง M08 อย่างต่อเนื่อง<br>
+      2. ตรวจสอบอุณหภูมิของเครื่อง M05<br>
+      3. ตรวจสอบค่าใช้จ่ายการซ่อมบำรุงของ Line B<br>
+      4. ตรวจสอบเอกสารค่าใช้จ่ายรายการ MT0012 ของเครื่อง M10
+    </div>
+  </section>
+
+  <h2>ข้อจำกัดของการวิเคราะห์</h2>
+  <section class="panel">
+    ผลลัพธ์นี้อ้างอิงจากสรุปการวิเคราะห์เดิม ยังไม่มีข้อมูลตารางกะ วันหยุด ชั่วโมงการทำงานจริง ปริมาณการผลิต หรือเกณฑ์แจ้งเตือนจากผู้ผลิต จึงไม่ควรใช้ผลนี้ยืนยันสาเหตุของปัญหาโดยตรง
+  </section>
+</main>
+<footer>Factory Insight Dashboard | Data Analysis Project</footer>
+</body>
+</html>
