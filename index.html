@@ -4,87 +4,252 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Factory Insight Dashboard</title>
+<title>Factory Insight | Dashboard</title>
 <style>
+:root{--navy:#14243b;--blue:#176b87;--cyan:#dff4fa;--bg:#f3f6fa;--text:#1e293b;--muted:#64748b}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
-header{background:#14243b;color:white;padding:28px 7%}
-header h1{margin:0;font-size:30px}
-header p{color:#cbd5e1;margin-bottom:0}
-main{max-width:1100px;margin:28px auto;padding:0 18px}
-h2{margin-top:30px}
+body{margin:0;background:var(--bg);font-family:Arial,"Tahoma",sans-serif;color:var(--text);line-height:1.7}
+header{background:linear-gradient(120deg,#14243b,#176b87);color:white;padding:35px max(6%,calc((100% - 1120px)/2))}
+header h1{font-size:32px;margin:0}
+header p{margin:5px 0;color:#dbeafe}
+nav{background:#fff;padding:12px max(6%,calc((100% - 1120px)/2));display:flex;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
+nav a{color:var(--blue);text-decoration:none;font-weight:bold;padding:7px 12px;border-radius:8px}
+nav a:hover{background:var(--cyan)}
+main{max-width:1120px;margin:25px auto;padding:0 18px}
+section{scroll-margin-top:85px;margin:28px 0}
+h2{color:var(--navy);border-left:5px solid var(--blue);padding-left:12px}
+h3{color:var(--blue);margin-top:0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0000000b}
-.card small{color:#64748b}
-.number{font-size:30px;font-weight:bold;margin-top:10px;color:#176b87}
-.panel{background:white;padding:22px;border-radius:12px;margin-top:18px;box-shadow:0 3px 12px #0000000b}
-.bar{background:#e2e8f0;border-radius:8px;height:13px;margin:8px 0 18px}
-.fill{height:13px;border-radius:8px;background:#168aad}
-.note{background:#e0f2fe;padding:15px;border-radius:9px;line-height:1.7}
-footer{text-align:center;padding:28px;color:#64748b}
+.card,.panel{background:white;border-radius:13px;padding:20px;box-shadow:0 3px 13px #14243b0b;margin-bottom:15px}
+.metric{font-size:29px;font-weight:bold;color:var(--blue)}
+small,.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:white;margin:12px 0;font-size:14px}
+th,td{padding:11px;text-align:left;border-bottom:1px solid #e2e8f0}
+th{background:#eaf3f8;color:#173b55}
+tr:hover td{background:#f8fbfd}
+.table-wrap{overflow-x:auto}
+.note{background:#e5f5fb;border-left:4px solid var(--blue);padding:15px;border-radius:8px}
+.warning{background:#fff5df;border-left:4px solid #d99b26;padding:15px;border-radius:8px}
+.bar{height:13px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:7px 0 15px}
+.fill{height:100%;background:#168aad;border-radius:20px}
+.tag{display:inline-block;background:#e0f2fe;color:#075985;border-radius:20px;padding:3px 10px;font-size:12px}
+footer{text-align:center;padding:30px;color:var(--muted)}
+ul{padding-left:22px}
+@media(max-width:600px){header h1{font-size:25px}nav{position:static}th,td{padding:8px;font-size:12px}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Factory Insight</h1>
-  <p>แดชบอร์ดวิเคราะห์ข้อมูลเครื่องจักรและการบำรุงรักษา</p>
+<h1>Factory Insight</h1>
+<p>แดชบอร์ดวิเคราะห์ข้อมูลเซนเซอร์เครื่องจักรในโรงงาน</p>
+<p>รายงานผลการวิเคราะห์โจทย์ทางธุรกิจ ข้อ 1–3 และประเด็นอิสระ ข้อ 4</p>
 </header>
+
+<nav>
+<a href="#overview">ภาพรวม</a>
+<a href="#q1">โจทย์ข้อ 1</a>
+<a href="#q2">โจทย์ข้อ 2</a>
+<a href="#q3">โจทย์ข้อ 3</a>
+<a href="#q4">โจทย์ข้อ 4</a>
+<a href="#conclusion">สรุปผล</a>
+</nav>
+
 <main>
-  <h2>ภาพรวมข้อมูลโรงงาน</h2>
-  <section class="cards">
-    <div class="card"><small>จำนวนเครื่องจักร</small><div class="number">20</div></div>
-    <div class="card"><small>ช่วงเวลาข้อมูล</small><div class="number">4 เดือน</div><small>มกราคม – เมษายน 2026</small></div>
-    <div class="card"><small>ข้อมูลเซนเซอร์ที่ใช้</small><div class="number">28,600</div><small>ประมาณการจากการวิเคราะห์เดิม</small></div>
-    <div class="card"><small>รายการซ่อมบำรุงที่ใช้</small><div class="number">108</div><small>ประมาณการจากการวิเคราะห์เดิม</small></div>
-  </section>
+<section id="overview">
+<h2>ภาพรวมโครงการ</h2>
+<div class="cards">
+<div class="card"><small>จำนวนเครื่องจักร</small><div class="metric">20 เครื่อง</div><small>3 สายการผลิต</small></div>
+<div class="card"><small>ช่วงเวลาข้อมูลเซนเซอร์</small><div class="metric">4 เดือน</div><small>1 ม.ค. – 30 เม.ย. 2026</small></div>
+<div class="card"><small>รายการซ่อมบำรุง</small><div class="metric">116 รายการ</div><small>หลังตัดรายการซ้ำ 2 รายการ</small></div>
+<div class="card"><small>รายการค่าใช้จ่ายที่อ่านได้</small><div class="metric">110 รายการ</div><small>อีก 6 รายการไม่มีค่าใช้จ่าย</small></div>
+</div>
+<div class="panel">
+<h3>ขอบเขตและวิธีการวิเคราะห์</h3>
+<p>วิเคราะห์จากข้อมูล machines.csv, sensor_readings.csv และ maintenance_log.csv โดยข้อมูลเซนเซอร์ครอบคลุมวันที่ 1 มกราคม–30 เมษายน 2026 และมีเครื่องจักร 20 เครื่องใน 3 สายการผลิต</p>
+<ul>
+<li>ปรับรูปแบบรหัสเครื่องจักรและสถานะให้เป็นมาตรฐาน</li>
+<li>แปลงอุณหภูมิจากฟาเรนไฮต์เป็นองศาเซลเซียส</li>
+<li>ตัดแถวที่ซ้ำกันทั้งแถว</li>
+<li>ไม่นำรหัสเครื่องจักรที่ไม่ตรงกับทะเบียนหลักมาจัดกลุ่มรายเครื่อง</li>
+<li>ตัดค่าอุณหภูมิผิดปกติ -127 และ 999 °C ออกจากการคำนวณค่าเฉลี่ย แต่ยังนับเป็นปัญหาคุณภาพข้อมูล</li>
+</ul>
+<div class="warning"><b>ข้อสมมติ:</b> การแบ่งกะใช้ 3 กะ กะละ 8 ชั่วโมง ได้แก่ 00:00–07:59, 08:00–15:59 และ 16:00–23:59 เนื่องจากไม่มีตารางกะจริง ส่วนวันหยุดใช้วันเสาร์–อาทิตย์เป็นตัวแทน เนื่องจากไม่มีปฏิทินวันหยุดของโรงงาน</div>
+</div>
+</section>
 
-  <h2>ผลการวิเคราะห์เครื่องจักร</h2>
-  <section class="panel">
-    <h3>เครื่องจักรที่ควรติดตาม</h3>
-    <p><b>M08 – Hydraulic Pump 1</b></p>
-    <p>จากผลวิเคราะห์เดิมพบจำนวนสถานะ FAULT สูงสุด 27 ครั้ง จาก 1,428 readings</p>
-    <p><b>M05</b></p>
-    <p>พบว่ามีอุณหภูมิเฉลี่ยสูงที่สุดในการวิเคราะห์เดิม</p>
-  </section>
+<section id="q1">
+<h2>โจทย์ข้อ 1: เครื่องจักรที่มีสัญญาณผิดปกติและควรเฝ้าระวัง</h2>
+<div class="panel">
+<span class="tag">คำตอบข้อ 1</span>
+<h3>ผลการวิเคราะห์</h3>
+<p>เครื่องจักร <b>M08 (ปั๊มไฮดรอลิก 1)</b> ในสายการผลิต Line B ควรได้รับการเฝ้าระวังเป็นพิเศษ เนื่องจากมีการบันทึกสถานะ FAULT มากที่สุดเมื่อเทียบกับเครื่องจักรทั้งหมด</p>
+<div class="cards">
+<div class="card"><small>จำนวน FAULT</small><div class="metric">28 ครั้ง</div></div>
+<div class="card"><small>ข้อมูลที่ใช้วิเคราะห์</small><div class="metric">1,443 รายการ</div></div>
+<div class="card"><small>สัดส่วน FAULT</small><div class="metric">1.94%</div></div>
+<div class="card"><small>Downtime รวม</small><div class="metric">3,032 นาที</div><small>ประมาณ 50.5 ชั่วโมง</small></div>
+</div>
+<h3>เปรียบเทียบจำนวน FAULT</h3>
+<p>M08 — 28 ครั้ง</p><div class="bar"><div class="fill" style="width:100%"></div></div>
+<p>M06 — 10 ครั้ง (ประมาณ 0.69%)</p><div class="bar"><div class="fill" style="width:36%"></div></div>
+<h3>ข้อมูลการซ่อมบำรุงของ M08</h3>
+<div class="table-wrap"><table>
+<tr><th>รายการ</th><th>ผลที่พบ</th></tr>
+<tr><td>จำนวนรายการซ่อมบำรุง</td><td>5 รายการ</td></tr>
+<tr><td>Downtime รวม</td><td>3,032 นาที</td></tr>
+<tr><td>รายการซ่อมสำคัญ</td><td>11 เมษายน 2026 เปลี่ยนแบริ่งและเพลาปั๊มไฮดรอลิก</td></tr>
+<tr><td>เวลาหยุดในรายการสำคัญ</td><td>2,520 นาที</td></tr>
+</table></div>
+<p>สถานะ FAULT ของ M08 จำนวนมากกระจุกตัวในวันที่ 11–12 เมษายน 2026 ซึ่งเป็นช่วงเดียวกับวันที่มีบันทึกซ่อมแก้ไขเปลี่ยนแบริ่งและเพลาปั๊มไฮดรอลิก</p>
+<div class="note"><b>ข้อเสนอแนะ</b><ul>
+<li>ตรวจสอบแบริ่ง เพลา และระบบแรงดันของปั๊มไฮดรอลิก M08</li>
+<li>ตรวจสอบการทำงานของเซนเซอร์</li>
+<li>ติดตามค่าแรงดันและความเร็วรอบหลังซ่อม</li>
+<li>ติดตามจำนวน FAULT รายวันและเพิ่มความถี่ในการตรวจเชิงป้องกันในระยะสั้น</li>
+</ul></div>
+</div>
+</section>
 
-  <h2>การบำรุงรักษา</h2>
-  <section class="panel">
-    <h3>ค่าใช้จ่ายแยกตามสายการผลิต</h3>
-    <p>Line B – ประมาณ 1,054,350 บาท</p>
-    <div class="bar"><div class="fill" style="width:85%"></div></div>
-    <p>Line อื่น ๆ – ควรตรวจสอบจากข้อมูลต้นฉบับเพิ่มเติม</p>
-  </section>
+<section id="q2">
+<h2>โจทย์ข้อ 2: การใช้งานและอุณหภูมิตามช่วงเวลา</h2>
+<div class="panel">
+<span class="tag">คำตอบข้อ 2</span>
+<h3>เปรียบเทียบตามช่วงกะ</h3>
+<div class="table-wrap"><table>
+<tr><th>ช่วงเวลา</th><th>สัดส่วน RUN</th><th>อุณหภูมิเฉลี่ย</th></tr>
+<tr><td>กะ 1 (00:00–07:59)</td><td>87.7%</td><td>42.85 °C</td></tr>
+<tr><td>กะ 2 (08:00–15:59)</td><td>88.0%</td><td>53.69 °C</td></tr>
+<tr><td>กะ 3 (16:00–23:59)</td><td>87.9%</td><td>50.42 °C</td></tr>
+<tr><td>วันทำงาน (จันทร์–ศุกร์)</td><td>95.8%</td><td>51.37 °C</td></tr>
+<tr><td>วันหยุดสุดสัปดาห์ (เสาร์–อาทิตย์)</td><td>67.8%</td><td>42.97 °C</td></tr>
+</table></div>
+<h3>เปรียบเทียบตามเดือน</h3>
+<div class="table-wrap"><table>
+<tr><th>เดือน</th><th>สัดส่วน RUN</th><th>อุณหภูมิเฉลี่ย</th></tr>
+<tr><td>มกราคม</td><td>88.4%</td><td>46.31 °C</td></tr>
+<tr><td>กุมภาพันธ์</td><td>90.1%</td><td>48.45 °C</td></tr>
+<tr><td>มีนาคม</td><td>88.7%</td><td>50.04 °C</td></tr>
+<tr><td>เมษายน</td><td>84.4%</td><td>51.16 °C</td></tr>
+</table></div>
+<h3>ข้อค้นพบสำคัญ</h3>
+<ul>
+<li>กะ 2 มีสัดส่วน RUN สูงที่สุดที่ 88.0% และอุณหภูมิเฉลี่ยสูงที่สุดที่ 53.69 °C</li>
+<li>วันทำงานมีสัดส่วน RUN 95.8% สูงกว่าวันหยุดสุดสัปดาห์ที่ 67.8%</li>
+<li>วันอาทิตย์มีสัดส่วน RUN ต่ำกว่าวันอื่นประมาณ 38.2%</li>
+<li>อุณหภูมิเฉลี่ยเพิ่มขึ้นต่อเนื่องจาก 46.31 °C ในเดือนมกราคม เป็น 51.16 °C ในเดือนเมษายน ขณะที่สัดส่วน RUN ลดลงในเดือนเมษายน</li>
+</ul>
+<h3>ปัจจัยที่สัมพันธ์กับอุณหภูมิในช่วง RUN</h3>
+<div class="table-wrap"><table>
+<tr><th>ปัจจัย</th><th>ค่าสหสัมพันธ์</th></tr>
+<tr><td>กระแสไฟฟ้า</td><td>0.788</td></tr>
+<tr><td>ความดัน</td><td>0.775</td></tr>
+<tr><td>ความเร็วรอบ</td><td>0.659</td></tr>
+<tr><td>อุณหภูมิแวดล้อม</td><td>0.530</td></tr>
+</table></div>
+<div class="note"><b>ข้อเสนอแนะ</b><ul>
+<li>ติดตามกระแสไฟฟ้าและความดันควบคู่กับอุณหภูมิ</li>
+<li>ให้ความสำคัญกับช่วงกะกลางวันและเดือนที่อุณหภูมิสูงขึ้น</li>
+<li>ตรวจสอบภาระโหลด ระบบระบายความร้อน และสภาพแวดล้อมของเครื่องจักร</li>
+</ul></div>
+<div class="warning">ค่าสหสัมพันธ์เป็นความสัมพันธ์ทางสถิติ ไม่ได้ยืนยันว่าเป็นสาเหตุโดยตรง และยังไม่มีปฏิทินวันหยุดจริงเพื่อยืนยันวันหยุดของโรงงาน</div>
+</div>
+</section>
 
-  <section class="panel">
-    <h3>เปรียบเทียบเวลาหยุดเครื่องเฉลี่ย</h3>
-    <p>Corrective Maintenance: 266.5 นาทีต่อรายการ</p>
-    <div class="bar"><div class="fill" style="width:89%"></div></div>
-    <p>Preventive Maintenance: 118.3 นาทีต่อรายการ</p>
-    <div class="bar"><div class="fill" style="width:39%"></div></div>
-  </section>
+<section id="q3">
+<h2>โจทย์ข้อ 3: ค่าใช้จ่ายและเวลาหยุดเครื่องจากการซ่อมบำรุง</h2>
+<div class="panel">
+<span class="tag">คำตอบข้อ 3</span>
+<p>หลังตัดรายการซ้ำ 2 รายการ พบข้อมูลซ่อม 116 รายการ มีค่าใช้จ่ายที่อ่านเป็นตัวเลขได้ 110 รายการ อีก 6 รายการไม่มีค่าใช้จ่าย และมี 1 รายการใช้รหัสเครื่องจักร M25 ซึ่งไม่อยู่ในทะเบียนเครื่องจักร</p>
+<h3>เปรียบเทียบตามสายการผลิต</h3>
+<div class="table-wrap"><table>
+<tr><th>สายการผลิต</th><th>จำนวนรายการ</th><th>ค่าใช้จ่ายรวม</th><th>Downtime รวม</th></tr>
+<tr><td>Line A</td><td>35</td><td>231,470 บาท</td><td>5,521 นาที</td></tr>
+<tr><td>Line B</td><td>43</td><td>1,054,350 บาท</td><td>8,365 นาที</td></tr>
+<tr><td>Line C</td><td>37</td><td>198,440 บาท</td><td>5,227 นาที</td></tr>
+</table></div>
+<p><b>Line B มีค่าใช้จ่ายและเวลาหยุดเครื่องรวมสูงที่สุด</b></p>
+<h3>เปรียบเทียบตามประเภทเครื่องจักร</h3>
+<div class="table-wrap"><table>
+<tr><th>ประเภท</th><th>จำนวนรายการ</th><th>ค่าใช้จ่ายรวม</th><th>Downtime รวม</th></tr>
+<tr><td>Compressor</td><td>27</td><td>908,780 บาท</td><td>4,226 นาที</td></tr>
+<tr><td>Conveyor</td><td>22</td><td>66,470 บาท</td><td>2,877 นาที</td></tr>
+<tr><td>Motor</td><td>38</td><td>302,080 บาท</td><td>6,068 นาที</td></tr>
+<tr><td>Pump</td><td>28</td><td>206,930 บาท</td><td>5,942 นาที</td></tr>
+</table></div>
+<p>Compressor มีค่าใช้จ่ายรวมสูงที่สุด ส่วน Pump มีเวลาหยุดเครื่องเฉลี่ยต่อรายการสูงที่สุดประมาณ 220 นาที</p>
+<h3>เปรียบเทียบประเภทงานซ่อม</h3>
+<div class="table-wrap"><table>
+<tr><th>ประเภทงาน</th><th>จำนวน</th><th>ค่าใช้จ่ายรวม</th><th>Downtime รวม</th><th>เฉลี่ย/รายการ</th></tr>
+<tr><td>Preventive</td><td>80</td><td>796,730 บาท</td><td>9,385 นาที</td><td>118.8 นาที</td></tr>
+<tr><td>Corrective</td><td>36</td><td>696,530 บาท</td><td>9,848 นาที</td><td>273.6 นาที</td></tr>
+</table></div>
+<p>งาน Corrective มีเวลาหยุดเครื่องรวมมากกว่า Preventive ทั้งที่มีจำนวนรายการน้อยกว่า และมีเวลาหยุดเฉลี่ยต่อรายการประมาณ 2.3 เท่าของ Preventive</p>
+<div class="note"><b>ข้อเสนอแนะ</b><ul>
+<li>ให้ความสำคัญกับ Line B ในการตรวจสอบสาเหตุค่าใช้จ่ายและ Downtime</li>
+<li>ตรวจสอบต้นทุนอะไหล่ของ Compressor</li>
+<li>ทบทวนกระบวนการซ่อมของ Pump เนื่องจากมีเวลาหยุดเฉลี่ยสูง</li>
+<li>ให้ความสำคัญกับการบำรุงรักษาเชิงป้องกัน (Preventive)</li>
+</ul></div>
+<div class="warning">ข้อมูลนี้ยังยืนยันไม่ได้โดยตรงว่า Preventive เป็นสาเหตุให้การขัดข้องลดลง เพราะไม่มีตาราง PM ที่วางแผนไว้ ชั่วโมงเดินเครื่อง และการเชื่อมโยงการซ่อมกับเหตุขัดข้องในอนาคต</div>
+</div>
+</section>
 
-  <h2>ข้อค้นพบเพิ่มเติม</h2>
-  <section class="panel">
-    <h3>ตรวจสอบค่าใช้จ่ายของเครื่อง M10</h3>
-    <p>เครื่อง Air Compressor 2 มีค่าใช้จ่ายรวมประมาณ 739,480 บาท จาก 10 รายการ</p>
-    <p>มีรายการ MT0012 วันที่ 15 มกราคม 2026 จำนวน 572,000 บาท ควรตรวจสอบเอกสารต้นทางก่อนสรุปว่าเป็นข้อมูลผิดปกติ</p>
-  </section>
+<section id="q4">
+<h2>โจทย์ข้อ 4: ประเด็นอิสระ — เครื่องจักรที่มีค่าใช้จ่ายซ่อมบำรุงสูงผิดสังเกต</h2>
+<div class="panel">
+<span class="tag">คำตอบข้อ 4</span>
+<h3>M10 — คอมเพรสเซอร์ลม 2</h3>
+<p>เลือกวิเคราะห์ค่าใช้จ่ายซ่อมบำรุงรายเครื่องจักร เพื่อช่วยให้โรงงานตรวจสอบงบประมาณและค้นหารายการค่าใช้จ่ายที่อาจผิดปกติ</p>
+<div class="cards">
+<div class="card"><small>ค่าใช้จ่ายรวม M10</small><div class="metric">739,480 บาท</div></div>
+<div class="card"><small>จำนวนรายการ</small><div class="metric">10 รายการ</div></div>
+<div class="card"><small>รายการ MT0012</small><div class="metric">572,000 บาท</div></div>
+<div class="card"><small>สัดส่วนของยอด M10</small><div class="metric">77.3%</div></div>
+</div>
+<h3>รายละเอียดรายการที่ควรตรวจสอบ</h3>
+<div class="table-wrap"><table>
+<tr><th>หัวข้อ</th><th>รายละเอียด</th></tr>
+<tr><td>รหัสเครื่องจักร</td><td>M10</td></tr>
+<tr><td>ชื่อเครื่องจักร</td><td>คอมเพรสเซอร์ลม 2</td></tr>
+<tr><td>รหัสรายการ</td><td>MT0012</td></tr>
+<tr><td>วันที่</td><td>15 มกราคม 2026</td></tr>
+<tr><td>ประเภทงาน</td><td>Preventive</td></tr>
+<tr><td>ค่าใช้จ่าย</td><td>572,000 บาท</td></tr>
+</table></div>
+<p>รายการ 572,000 บาท คิดเป็นประมาณ 77.3% ของค่าใช้จ่ายทั้งหมดของ M10 และประมาณ 38.3% ของค่าใช้จ่ายซ่อมบำรุงทั้งหมดที่บันทึกได้</p>
+<div class="warning"><b>ประเด็นที่ต้องตรวจสอบ:</b> ยังไม่สามารถสรุปได้ว่ารายการนี้เป็นข้อมูลผิดพลาดหรือเป็นค่าใช้จ่ายจริงที่สูง จึงควรตรวจสอบเอกสารต้นทางก่อน</div>
+<div class="note"><b>ข้อเสนอแนะ</b><ul>
+<li>ให้ฝ่ายซ่อมบำรุงและบัญชีตรวจสอบรายการ MT0012</li>
+<li>ตรวจสอบใบแจ้งหนี้และใบสั่งซื้อ</li>
+<li>ตรวจสอบรายละเอียดอะไหล่และความถูกต้องของตัวเลข</li>
+<li>หากเป็นค่าใช้จ่ายจริง ให้บันทึกรายละเอียดอะไหล่และเหตุผลให้ครบถ้วน</li>
+<li>จัดทำรายงานค่าใช้จ่ายรายเครื่องจักรทุกเดือน</li>
+</ul></div>
+</div>
+</section>
 
-  <h2>ข้อเสนอแนะ</h2>
-  <section class="panel">
-    <div class="note">
-      1. ติดตามสถานะ FAULT ของเครื่อง M08 อย่างต่อเนื่อง<br>
-      2. ตรวจสอบอุณหภูมิของเครื่อง M05<br>
-      3. ตรวจสอบค่าใช้จ่ายการซ่อมบำรุงของ Line B<br>
-      4. ตรวจสอบเอกสารค่าใช้จ่ายรายการ MT0012 ของเครื่อง M10
-    </div>
-  </section>
-
-  <h2>ข้อจำกัดของการวิเคราะห์</h2>
-  <section class="panel">
-    ผลลัพธ์นี้อ้างอิงจากสรุปการวิเคราะห์เดิม ยังไม่มีข้อมูลตารางกะ วันหยุด ชั่วโมงการทำงานจริง ปริมาณการผลิต หรือเกณฑ์แจ้งเตือนจากผู้ผลิต จึงไม่ควรใช้ผลนี้ยืนยันสาเหตุของปัญหาโดยตรง
-  </section>
+<section id="conclusion">
+<h2>สรุปผลการวิเคราะห์ทั้ง 4 ข้อ</h2>
+<div class="panel">
+<div class="table-wrap"><table>
+<tr><th>ประเด็น</th><th>ผลสรุป</th></tr>
+<tr><td>ข้อ 1 เครื่องจักรผิดปกติ</td><td>M08 มี FAULT สูงสุด 28 ครั้ง ควรเฝ้าระวัง</td></tr>
+<tr><td>ข้อ 2 การใช้งานและอุณหภูมิ</td><td>กะ 2 มีอุณหภูมิเฉลี่ยสูงสุด 53.69 °C และอุณหภูมิเฉลี่ยรายเดือนเพิ่มขึ้น</td></tr>
+<tr><td>ข้อ 3 ค่าใช้จ่ายและ Downtime</td><td>Line B มีค่าใช้จ่ายและ Downtime สูงสุด ส่วน Corrective มี Downtime เฉลี่ยต่อรายการสูงกว่า</td></tr>
+<tr><td>ข้อ 4 ประเด็นอิสระ</td><td>M10 มีค่าใช้จ่ายสูงสุด และควรตรวจสอบรายการ MT0012 จำนวน 572,000 บาท</td></tr>
+</table></div>
+<h3>ข้อจำกัดของข้อมูล</h3>
+<ul>
+<li>ไม่มีตารางกะและปฏิทินวันหยุดจริง</li>
+<li>ไม่มีข้อมูลชั่วโมงการผลิตหรือปริมาณผลผลิต</li>
+<li>มีข้อมูลเซนเซอร์บางส่วนสูญหายหรือผิดปกติ</li>
+<li>มีรหัสเครื่องจักรที่ไม่ตรงทะเบียน</li>
+<li>มีค่าใช้จ่ายซ่อมบางรายการที่ขาดหาย</li>
+</ul>
+<p>ดังนั้นผลวิเคราะห์ควรใช้เป็นแนวทางตรวจสอบและวางแผน ไม่ใช่ข้อสรุปเชิงสาเหตุทั้งหมด</p>
+</div>
+</section>
 </main>
-<footer>Factory Insight Dashboard | Data Analysis Project</footer>
+<footer>Factory Insight Dashboard | รายงานวิเคราะห์ข้อมูลเซนเซอร์เครื่องจักรในโรงงาน</footer>
 </body>
 </html>
